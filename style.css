@@ -1,0 +1,36 @@
+body{
+    text-align: center;
+    align-items: center;
+    display: flex;
+    justify-content: center;
+    background-color: #8E94F2;
+}
+
+#game-board{
+    height: 60vmin;
+    width: 60vmin;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    grid-template-rows: repeat(3, 1fr);
+}
+
+.cell{
+    border: 1px solid black;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 6px;
+    border-radius: 10%;
+    background-color: #BBADFF;
+    box-shadow: 0 0 1rem #aaa5c4;
+}
+#reset-button{
+    margin-top: 1rem;
+
+    background-color: #DAB6FC;
+    border-radius: 10%;
+}
+
+.hide{
+    display: none;
+}
