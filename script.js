@@ -4,6 +4,7 @@ let turn = true;
 let msgcontainer = document.querySelector(".msg-container");
 let msg = document.querySelector("#msg");
 let newGameBtn = document.querySelector("#new-btn");
+let count=0;
 const wins = [
     [0, 1, 2],
     [3, 4, 5],
@@ -17,9 +18,15 @@ const wins = [
 const resetGame = () => {
     enableboxs();
     msgcontainer.classList.add("hide");
+    count=0;
 }
 const showwinner = (winner) => {
     msg.innerText = `Winner is ${winner}.`;
+    msgcontainer.classList.remove("hide");
+    disableboxs();
+}
+const Draw = () => {
+    msg.innerText = `Draw`;
     msgcontainer.classList.remove("hide");
     disableboxs();
 }
@@ -44,7 +51,12 @@ boxes.forEach((box) => {
         if (box.textContent === "") {
             box.textContent = turn ? "X" : "O";
             turn = !turn;
+            count++;
             winCheck();
+            if(count==9){
+                console.log("draw");
+                Draw();
+            }
         }
     });
 });
